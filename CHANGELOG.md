@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Fixed: the highlighted item in menus was almost unreadable ([#1](https://github.com/DavidHurtadoAI/frontlight-e-ink-reader/issues/1)).
+
 ## 0.2.0
 
 First public version, under the name Frontlight E Ink Reader.

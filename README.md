@@ -16,7 +16,7 @@ A theme for [Obsidian](https://obsidian.md) that makes your vault look like an E
 
 ### From Obsidian
 
-Once the theme is in the community directory:
+The theme is in the [community directory](https://community.obsidian.md/themes/frontlight-e-ink-reader):
 
 1. Open **Settings → Appearance** and click **Manage** next to **Themes**.
 2. Search for **Frontlight E Ink Reader**.
