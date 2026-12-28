@@ -525,7 +525,6 @@ body {
 .markdown-rendered mark,
 .markdown-source-view.mod-cm6 .cm-highlight {
   color: inherit;
-  box-decoration-break: clone;
 }
 
 .token.keyword,
@@ -769,17 +768,19 @@ body.fl-device:not(.is-mobile) .workspace-split.mod-root .workspace-leaf {
   box-shadow: 0 0 0 2px var(--fl-plastic-edge);
 }
 
-/* Option: the grain of the screen, drawn in ink over everything. */
-.fl-grain::after {
-  content: "";
-  position: fixed;
-  z-index: 1000;
-  inset: 0;
-  pointer-events: none;
-  background-color: rgb(var(--fl-ink-rgb));
-  opacity: 0.1;
-  mask-image: var(--fl-grain-image);
-  mask-size: 128px;
+/* Option: the grain of the screen, drawn in ink over everything. Without masks it would be a gray veil. */
+@supports (mask-size: 128px) {
+  .fl-grain::after {
+    content: "";
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    pointer-events: none;
+    background-color: rgb(var(--fl-ink-rgb));
+    opacity: 0.1;
+    mask-image: var(--fl-grain-image);
+    mask-size: 128px;
+  }
 }
 
 @media print {
