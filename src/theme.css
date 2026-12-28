@@ -1,4 +1,4 @@
-/* Frontlight E Ink Reader 0.2.0 - an e-reader look for Obsidian. MIT. */
+/* Frontlight E Ink Reader 0.3.0 - an e-reader look for Obsidian. MIT. */
 
 /* @settings
 name: Frontlight E Ink Reader
@@ -7,12 +7,14 @@ settings:
   - id: fl-light
     title: Front light
     title.es: Luz frontal
-    description: Color of the reader's light, from plain gray to amber.
-    description.es: Color de la luz del lector, de gris neutro a ámbar.
+    description: Color of the page, from pure white to amber. White suits real E Ink screens.
+    description.es: Color de la página, de blanco puro a ámbar. El blanco va bien en pantallas E Ink de verdad.
     type: class-select
     allowEmpty: false
     default: fl-light-off
     options:
+      - label: White
+        value: fl-light-white
       - label: Neutral
         value: fl-light-off
       - label: Soft
@@ -35,11 +37,26 @@ settings:
     description.es: Pone a todos los callouts la barra de título rellena que llevan los avisos serios.
     type: class-toggle
     default: false
-  - id: fl-color-images
-    title: Images in color
-    title.es: Imágenes en color
-    description: Show images as they are instead of in gray.
-    description.es: Muestra las imágenes tal cual, en vez de en gris.
+  - id: fl-images
+    title: Images
+    title.es: Imágenes
+    description: Gray, the soft colors of a color reader, or the original.
+    description.es: En gris, con los colores suaves de un lector en color, o las originales.
+    type: class-select
+    allowEmpty: false
+    default: fl-images-gray
+    options:
+      - label: Gray
+        value: fl-images-gray
+      - label: Color E Ink
+        value: fl-images-soft
+      - label: Original
+        value: fl-images-original
+  - id: fl-grain
+    title: Paper texture
+    title.es: Textura de papel
+    description: Add a fine grain to the whole screen.
+    description.es: Añade un grano fino a toda la pantalla.
     type: class-toggle
     default: false
   - id: fl-no-progress
@@ -54,6 +71,8 @@ settings:
 /* build:fonts */
 
 /* build:palettes */
+
+/* build:grain */
 
 .theme-light {
   color-scheme: light;
@@ -73,6 +92,22 @@ settings:
   --fl-plastic-text: #b6b6b2;
   --fl-plastic-edge: #000;
   --fl-image-blend: normal;
+}
+
+body {
+  --fl-image-filter: grayscale(1) contrast(1.06);
+}
+
+.fl-images-soft {
+  --fl-image-filter: saturate(0.5);
+}
+
+.fl-light-white.theme-light {
+  --fl-ink-rgb: 0, 0, 0;
+}
+
+.fl-light-white.theme-dark {
+  --fl-ink-rgb: 255, 255, 255;
 }
 
 /* One sheet of paper: every surface shares the page color and thin rules divide it. */
@@ -328,12 +363,14 @@ body {
 }
 
 .suggestion-item.is-selected,
-.menu-item.selected:not(.is-disabled, .is-label) {
+.menu .menu-item.selected:not(.is-disabled, .is-label) {
   --icon-color: var(--fl-page);
   --text-normal: var(--fl-page);
   --text-muted: var(--fl-page);
   --text-faint: var(--fl-page);
   --text-accent: var(--fl-page);
+  --text-error: var(--fl-page);
+  --background-modifier-hover: var(--fl-ink);
 
   color: var(--fl-page);
   background-color: var(--fl-ink);
@@ -386,6 +423,12 @@ body {
   color: var(--fl-ink);
   font-family: var(--font-interface);
   font-size: var(--font-smaller);
+}
+
+/* A finger needs a taller bar: a missed tap opens the editor. */
+.is-mobile .callout-title {
+  align-items: center;
+  min-height: 48px;
 }
 
 .callout-title .callout-icon .svg-icon,
@@ -441,8 +484,8 @@ body {
 }
 
 /* Images print on the page: gray, with white turned into paper. */
-body:not(.fl-color-images) :is(.markdown-rendered, .markdown-source-view, .image-container, .canvas-node-content) :is(img, video) {
-  filter: grayscale(1) contrast(1.06);
+body:not(.fl-images-original) :is(.markdown-rendered, .markdown-source-view, .image-container, .canvas-node-content) :is(img, video) {
+  filter: var(--fl-image-filter);
   mix-blend-mode: var(--fl-image-blend);
 }
 
@@ -451,8 +494,8 @@ body:not(.fl-color-images) :is(.markdown-rendered, .markdown-source-view, .image
   background-color: var(--background-primary);
 }
 
-body:not(.fl-color-images) .pdf-container canvas {
-  filter: grayscale(1);
+body:not(.fl-images-original) .pdf-container canvas {
+  filter: var(--fl-image-filter);
 }
 
 /* Buttons */
@@ -596,8 +639,25 @@ body.fl-device:not(.is-mobile) .workspace-split.mod-root .workspace-leaf {
   box-shadow: 0 0 0 2px var(--fl-plastic-edge);
 }
 
+/* Option: the grain of the screen, drawn in ink over everything. */
+.fl-grain::after {
+  content: "";
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  pointer-events: none;
+  background-color: rgb(var(--fl-ink-rgb));
+  opacity: 0.1;
+  mask-image: var(--fl-grain-image);
+  mask-size: 128px;
+}
+
 @media print {
-  body:not(.fl-color-images) :is(.markdown-rendered, .markdown-source-view) :is(img, video) {
+  .fl-grain::after {
+    display: none;
+  }
+
+  body:not(.fl-images-original) :is(.markdown-rendered, .markdown-source-view) :is(img, video) {
     mix-blend-mode: normal;
   }
 }

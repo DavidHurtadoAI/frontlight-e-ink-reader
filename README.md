@@ -4,19 +4,19 @@
 
 A theme for [Obsidian](https://obsidian.md) that makes your vault look like an E Ink reader: gray paper, black ink, a book typeface and a front light you can warm up at night.
 
-- **No color, except the light.** Everything is drawn in shades of ink on paper. Pictures too.
-- **A front light with four steps**, from neutral gray to amber, in light and dark mode.
+- **No color, except the light.** Everything is drawn in shades of ink on paper. Pictures too, unless you want them in color.
+- **A front light with five steps**, from pure white to amber, in light and dark mode.
 - **Reading progress** under each note, as a percentage and a bar.
-- **An optional reader frame** that puts the note inside a plastic body.
+- **An optional reader frame** that puts the note inside a plastic body, and an optional paper texture.
 - **Desktop and phone.** No plugin needed. [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) is only for changing the options.
 
-**Contents:** [Install](#install) · [Settings](#settings) · [What it looks like](#what-it-looks-like) · [Good to know](#good-to-know) · [Development](#development)
+**Contents:** [Install](#install) · [Settings](#settings) · [What it looks like](#what-it-looks-like) · [Good to know](#good-to-know) · [Is it safe?](#is-it-safe) · [How it was made](#how-it-was-made) · [Development](#development)
 
 ## Install
 
 ### From Obsidian
 
-Once the theme is in the community directory:
+The theme is in the [community directory](https://community.obsidian.md/themes/frontlight-e-ink-reader):
 
 1. Open **Settings → Appearance** and click **Manage** next to **Themes**.
 2. Search for **Frontlight E Ink Reader**.
@@ -32,30 +32,32 @@ Once the theme is in the community directory:
 
 The theme works as soon as you turn it on. To change its options, install the **Style Settings** community plugin and open **Settings → Style Settings → Frontlight E Ink Reader**. The panel is in English and Spanish.
 
-![The five options in the Style Settings panel](screenshots/settings.png)
+![The six options in the Style Settings panel](screenshots/settings.png)
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| [Front light](#front-light) | Color of the light: Neutral, Soft, Warm or Amber | Neutral |
+| [Front light](#front-light) | Color of the page: White, Neutral, Soft, Warm or Amber | Neutral |
 | [Reader frame](#reader-frame) | Puts each note inside the plastic frame of a reader | Off |
 | [Inked callout titles](#inked-callout-titles) | Gives every callout a solid title bar | Off |
-| [Images in color](#images-in-color) | Shows images as they are instead of in gray | Off |
+| [Images](#images) | Gray, the soft colors of a color reader, or the original | Gray |
+| [Paper texture](#paper-texture) | Adds a fine grain to the whole screen | Off |
 | [Hide reading progress](#hide-reading-progress) | Removes the percentage and the bar under each note | Off |
 
 ### Front light
 
 Current readers let you warm up their light in the evening. This does the same. The whole app changes with it: paper, ink, lines, menus and panels.
 
-![The same page under the four lights: Neutral, Soft, Warm and Amber](screenshots/front-light-strips.png)
+![The same page under the five lights: White, Neutral, Soft, Warm and Amber](screenshots/front-light-strips.png)
 
 | Light | Paper and ink, light mode | Paper and ink, dark mode | Good for |
 | --- | --- | --- | --- |
+| **White** | `#ffffff` · `#000000` | `#000000` · `#ffffff` | Real E Ink screens, which already have their own light |
 | **Neutral** | `#e8e7e2` · `#1a1a19` | `#1b1b1a` · `#dddcd8` | Daytime. The plain gray of the screen with the light off |
 | **Soft** | `#e8e1cf` · `#1a1917` | `#1b1a18` · `#ddd7c6` | All day, with a hint of cream |
 | **Warm** | `#e8dab9` · `#1a1915` | `#1b1a15` · `#ddd0b1` | Evening |
 | **Amber** | `#e8d09a` · `#1a1711` | `#1b1812` · `#ddc693` | Night, with the lamp off |
 
-Text keeps a contrast of at least 10:1 with the paper in all eight combinations.
+Text keeps a contrast of at least 10:1 with the paper in all ten combinations.
 
 **Light mode**
 
@@ -64,6 +66,10 @@ Text keeps a contrast of at least 10:1 with the paper in all eight combinations.
 **Dark mode.** Here the light tints the letters more than the page.
 
 ![Neutral, Soft, Warm and Amber in dark mode](screenshots/front-light-dark-mode.png)
+
+**White.** No tint at all: pure white and pure black. It is made for people who also open Obsidian on a real E Ink device.
+
+![White in light and dark mode](screenshots/front-light-white.png)
 
 ### Reader frame
 
@@ -83,11 +89,21 @@ By default, callouts are ruled boxes and only the serious ones (warning, danger,
 
 ![Inked callout titles off and on, dark mode](screenshots/callouts-dark.png)
 
-### Images in color
+### Images
 
-By default, images and videos are printed in gray. In light mode, white backgrounds turn into paper, so charts and scans blend into the page. Turn this on to see them as they are.
+- **Gray:** images and videos are printed in gray, like on most readers.
+- **Color E Ink:** they keep their colors, but washed out, like on a color reader.
+- **Original:** they are left as they are.
 
-![Images in color off and on](screenshots/images.png)
+With the first two, white backgrounds turn into paper in light mode, so charts and scans blend into the page.
+
+![The same images in Gray, Color E Ink and Original](screenshots/images.png)
+
+### Paper texture
+
+Adds a fine grain over the whole screen, like the one you see on an E Ink screen up close.
+
+![Paper texture in light and dark mode, with the Soft light](screenshots/paper-texture.png)
 
 ### Hide reading progress
 
@@ -136,8 +152,21 @@ Panels, menus, the command palette and the graph use the same paper. The selecte
 - **Your own font wins.** If you have picked a text font in **Settings → Appearance → Font**, you will see that one. Clear it to see Literata.
 - **Reading progress** needs a recent Obsidian installer (Chromium 116 or later). If you don't see it, download the installer again from [obsidian.md](https://obsidian.md/download). It is not shown on phones.
 - **Emoji keep their color.** So do plugins that set their own colors.
-- **It is a look, not a mode for E Ink hardware.** It imitates the screen of a reader on a normal display.
-- **Private and offline.** It is one CSS file. It loads nothing from the internet.
+- **It imitates a reader on a normal display.** On a real E Ink screen, choose the White light.
+
+## Is it safe?
+
+The theme is one CSS file, with no scripts. You can check it yourself:
+
+- **It is plain text.** Open `theme.css` in any editor. The long unreadable blocks are the Literata font and the grain of the paper texture, embedded in the file.
+- **It loads nothing from the internet.** Search the file for `http`: there are no results.
+- **It is built from this repository.** Run `node scripts/build.mjs`, which needs no packages, and you get the same `theme.css`. GitHub makes the same check before each release.
+
+## How it was made
+
+I'm David Hurtado, and I asked for this theme more than I wrote it. The code was written by **Máquina**, the name I use for my AI assistant, in this case Claude. I had the idea, tried each version in my own vault, and decided what stayed and what went.
+
+If something looks off, [open an issue](https://github.com/DavidHurtadoAI/frontlight-e-ink-reader/issues) and I'll get it fixed.
 
 ## Development
 
