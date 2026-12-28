@@ -1,7 +1,11 @@
 # Changelog
 
-## 0.2.1
+## 0.3.0
 
+- New light: White, with no tint, for real E Ink screens.
+- New option: Paper texture.
+- Images can now be Gray, Color E Ink or Original. This replaces the Images in color option: if you had it on, choose Original.
+- Callout titles are taller on phones, so they are easier to tap.
 - Fixed: the highlighted item in menus was almost unreadable ([#1](https://github.com/DavidHurtadoAI/frontlight-e-ink-reader/issues/1)).
 
 ## 0.2.0
