@@ -10,7 +10,7 @@ A theme for [Obsidian](https://obsidian.md) that makes your vault look like an E
 - **An optional reader frame** that puts the note inside a plastic body, and an optional paper texture.
 - **Desktop and phone.** No plugin needed. [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) is only for changing the options.
 
-**Contents:** [Install](#install) · [Settings](#settings) · [What it looks like](#what-it-looks-like) · [Good to know](#good-to-know) · [Is it safe?](#is-it-safe) · [Development](#development)
+**Contents:** [Install](#install) · [Settings](#settings) · [What it looks like](#what-it-looks-like) · [Good to know](#good-to-know) · [Is it safe?](#is-it-safe) · [How it was made](#how-it-was-made) · [Development](#development)
 
 ## Install
 
@@ -161,6 +161,12 @@ The theme is one CSS file, with no scripts. You can check it yourself:
 - **It is plain text.** Open `theme.css` in any editor. The long unreadable blocks are the Literata font and the grain of the paper texture, embedded in the file.
 - **It loads nothing from the internet.** Search the file for `http`: there are no results.
 - **It is built from this repository.** Run `node scripts/build.mjs`, which needs no packages, and you get the same `theme.css`. GitHub makes the same check before each release.
+
+## How it was made
+
+I'm David Hurtado, and I asked for this theme more than I wrote it. The code was written by **Máquina**, the name I use for my AI assistant, in this case Claude. I had the idea, tried each version in my own vault, and decided what stayed and what went.
+
+If something looks off, [open an issue](https://github.com/DavidHurtadoAI/frontlight-e-ink-reader/issues) and I'll get it fixed.
 
 ## Development
 
