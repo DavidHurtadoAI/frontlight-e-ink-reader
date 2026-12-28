@@ -1,4 +1,4 @@
-/* Frontlight E Ink Reader 0.3.0 - an e-reader look for Obsidian. MIT. */
+/* Frontlight E Ink Reader 0.3.1 - an e-reader look for Obsidian. MIT. */
 
 /* @settings
 name: Frontlight E Ink Reader
@@ -333,6 +333,11 @@ body {
   --status-bar-border-width: 0;
   --status-bar-radius: 0;
   --status-bar-text-color: var(--text-muted);
+}
+
+/* On tablets, Obsidian only blurs what is behind its floating bars. Here they are paper. */
+.is-tablet .mod-raised {
+  background: var(--raised, var(--raised-background));
 }
 
 /* Tabs: plain text, the open one underlined in ink. */

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Fixed: on tablets, the floating toolbar was transparent and the text behind it showed through.
+
 ## 0.3.0
 
 - New light: White, with no tint, for real E Ink screens.
