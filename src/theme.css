@@ -1,0 +1,603 @@
+/* Frontlight E Ink Reader 0.2.0 - an e-reader look for Obsidian. MIT. */
+
+/* @settings
+name: Frontlight E Ink Reader
+id: frontlight
+settings:
+  - id: fl-light
+    title: Front light
+    title.es: Luz frontal
+    description: Color of the reader's light, from plain gray to amber.
+    description.es: Color de la luz del lector, de gris neutro a ámbar.
+    type: class-select
+    allowEmpty: false
+    default: fl-light-off
+    options:
+      - label: Neutral
+        value: fl-light-off
+      - label: Soft
+        value: fl-light-soft
+      - label: Warm
+        value: fl-light-warm
+      - label: Amber
+        value: fl-light-amber
+  - id: fl-device
+    title: Reader frame
+    title.es: Marco de lector
+    description: Put each note inside the plastic frame of a reader. Desktop only.
+    description.es: Mete cada nota en el marco de plástico de un lector. Solo en escritorio.
+    type: class-toggle
+    default: false
+  - id: fl-ink-callouts
+    title: Inked callout titles
+    title.es: Títulos de callout en negro
+    description: Give every callout the solid title bar that warnings have.
+    description.es: Pone a todos los callouts la barra de título rellena que llevan los avisos serios.
+    type: class-toggle
+    default: false
+  - id: fl-color-images
+    title: Images in color
+    title.es: Imágenes en color
+    description: Show images as they are instead of in gray.
+    description.es: Muestra las imágenes tal cual, en vez de en gris.
+    type: class-toggle
+    default: false
+  - id: fl-no-progress
+    title: Hide reading progress
+    title.es: Ocultar el progreso de lectura
+    description: Remove the percentage and the bar under each note.
+    description.es: Quita el porcentaje y la barra de debajo de cada nota.
+    type: class-toggle
+    default: false
+*/
+
+/* build:fonts */
+
+/* build:palettes */
+
+.theme-light {
+  color-scheme: light;
+
+  --fl-ink-rgb: 26, 26, 25;
+  --fl-plastic: #3a3b3b;
+  --fl-plastic-text: #d4d4d0;
+  --fl-plastic-edge: #232424;
+  --fl-image-blend: multiply;
+}
+
+.theme-dark {
+  color-scheme: dark;
+
+  --fl-ink-rgb: 221, 220, 216;
+  --fl-plastic: #0c0c0c;
+  --fl-plastic-text: #b6b6b2;
+  --fl-plastic-edge: #000;
+  --fl-image-blend: normal;
+}
+
+/* One sheet of paper: every surface shares the page color and thin rules divide it. */
+.theme-light,
+.theme-dark {
+  --mono-rgb-100: var(--fl-ink-rgb);
+  --color-base-00: var(--fl-page);
+  --color-base-05: var(--fl-page);
+  --color-base-10: var(--fl-page-2);
+  --color-base-20: var(--fl-page);
+  --color-base-25: var(--fl-page-2);
+  --color-base-30: var(--fl-rule-soft);
+  --color-base-35: var(--fl-rule);
+  --color-base-40: var(--fl-rule);
+  --color-base-50: var(--fl-faint);
+  --color-base-60: var(--fl-faint);
+  --color-base-70: var(--fl-muted);
+  --color-base-100: var(--fl-ink);
+  --color-accent: var(--fl-ink);
+  --color-accent-1: var(--fl-ink);
+  --color-accent-2: var(--fl-muted);
+  --color-accent-hsl: 60, 2%, 45%;
+  --color-red: var(--fl-ink);
+  --color-orange: var(--fl-muted);
+  --color-yellow: var(--fl-rule);
+  --color-green: var(--fl-muted);
+  --color-cyan: var(--fl-faint);
+  --color-blue: var(--fl-muted);
+  --color-purple: var(--fl-faint);
+  --color-pink: var(--fl-ink);
+  --color-red-rgb: var(--fl-ink-rgb);
+  --color-orange-rgb: var(--fl-ink-rgb);
+  --color-yellow-rgb: var(--fl-ink-rgb);
+  --color-green-rgb: var(--fl-ink-rgb);
+  --color-cyan-rgb: var(--fl-ink-rgb);
+  --color-blue-rgb: var(--fl-ink-rgb);
+  --color-purple-rgb: var(--fl-ink-rgb);
+  --color-pink-rgb: var(--fl-ink-rgb);
+  --background-primary: var(--fl-page);
+  --background-primary-alt: var(--fl-page-2);
+  --background-secondary: var(--fl-page);
+  --background-secondary-alt: var(--fl-page);
+  --background-modifier-border: var(--fl-rule-soft);
+  --background-modifier-border-hover: var(--fl-rule);
+  --background-modifier-border-focus: var(--fl-ink);
+  --background-modifier-hover: var(--fl-page-2);
+  --background-modifier-active-hover: var(--fl-page-3);
+  --background-modifier-form-field: var(--fl-page);
+  --background-modifier-message: var(--fl-ink);
+  --background-modifier-box-shadow: transparent;
+  --background-modifier-cover: rgb(26 26 25 / 14%);
+  --text-normal: var(--fl-ink);
+  --text-muted: var(--fl-muted);
+  --text-faint: var(--fl-faint);
+  --text-accent: var(--fl-ink);
+  --text-accent-hover: var(--fl-muted);
+  --text-on-accent: var(--fl-page);
+  --text-on-accent-inverted: var(--fl-ink);
+  --text-selection: rgb(var(--fl-ink-rgb), 0.24);
+  --text-highlight-bg: var(--fl-page-3);
+  --interactive-normal: var(--fl-page);
+  --interactive-hover: var(--fl-page-2);
+  --interactive-accent: var(--fl-ink);
+  --interactive-accent-hover: var(--fl-muted);
+  --divider-color: var(--fl-rule);
+  --input-shadow: inset 0 0 0 1px var(--fl-rule);
+  --input-shadow-hover: inset 0 0 0 1px var(--fl-ink);
+  --shadow-xs: 0 0 0 1px var(--fl-rule);
+  --shadow-s: none;
+  --shadow-l: none;
+}
+
+body {
+  --font-text-theme: "Frontlight Literata", "Literata", georgia, serif;
+  --font-print-override: "Frontlight Literata", georgia, serif;
+  --line-height-normal: 1.6;
+  --file-line-width: 40rem;
+  --bold-modifier: 300;
+  --radius-s: 2px;
+  --radius-m: 3px;
+  --radius-l: 4px;
+  --radius-xl: 6px;
+  --input-radius: 3px;
+
+  /* E-ink does not animate. */
+  --anim-duration-superfast: 1ms;
+  --anim-duration-fast: 1ms;
+  --anim-duration-moderate: 1ms;
+  --anim-duration-slow: 1ms;
+
+  /* Headings */
+  --h1-size: 1.7em;
+  --h2-size: 1.4em;
+  --h3-size: 1.18em;
+  --h4-size: 1.05em;
+  --h5-size: 1em;
+  --h6-size: 0.92em;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 700;
+  --h5-weight: 500;
+  --h5-style: italic;
+  --h6-weight: 500;
+  --h6-style: italic;
+  --h6-color: var(--text-muted);
+  --inline-title-size: 1.9em;
+  --inline-title-weight: 600;
+
+  /* Navigation */
+  --nav-item-color: var(--text-normal);
+  --nav-item-color-selected: var(--fl-ink);
+  --nav-item-background-selected: var(--fl-page-3);
+  --nav-heading-color-collapsed: var(--text-muted);
+  --icon-color: var(--text-normal);
+  --icon-color-hover: var(--text-normal);
+  --icon-opacity: 1;
+  --icon-m-stroke-width: 1.5px;
+  --icon-s-stroke-width: 1.5px;
+  --icon-l-stroke-width: 1.5px;
+  --tab-curve: 0;
+  --tab-radius: 0;
+  --tab-radius-active: 0;
+  --tab-outline-width: 0;
+  --tab-text-color: var(--text-faint);
+  --tab-text-color-active: var(--text-normal);
+  --tab-text-color-focused: var(--text-muted);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-background-active: transparent;
+  --tab-switcher-preview-background-shadow: none;
+  --tab-stacked-shadow: none;
+  --divider-width-hover: 2px;
+
+  /* Text */
+  --link-decoration-thickness: 1px;
+  --link-external-decoration: underline;
+  --link-unresolved-color: var(--text-muted);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dotted;
+  --link-unresolved-decoration-color: var(--text-muted);
+  --blockquote-border-thickness: 3px;
+  --blockquote-font-style: italic;
+  --hr-color: var(--fl-ink);
+  --hr-thickness: 1px;
+  --list-marker-color: var(--text-muted);
+  --indentation-guide-color: var(--fl-rule-soft);
+  --indentation-guide-color-active: var(--fl-rule);
+  --tag-color: var(--text-normal);
+  --tag-color-hover: var(--fl-page);
+  --tag-background: transparent;
+  --tag-background-hover: var(--fl-ink);
+  --tag-border-color: var(--fl-rule);
+  --tag-border-color-hover: var(--fl-ink);
+  --tag-border-width: 1px;
+  --tag-radius: 3px;
+  --tag-padding-x: 0.45em;
+  --tag-padding-y: 0.1em;
+  --pill-radius: 3px;
+  --pill-color: var(--text-normal);
+  --pill-border-color: var(--fl-rule);
+  --image-radius: 0;
+  --embed-border-start: 1px solid var(--fl-rule);
+  --embed-actions-shadow: none;
+  --embed-actions-blur: none;
+  --embed-actions-background: var(--fl-page);
+
+  /* Code: weight and slant do the work of color. */
+  --code-background: var(--fl-page-2);
+  --code-comment: var(--text-muted);
+  --code-function: var(--text-normal);
+  --code-important: var(--text-normal);
+  --code-keyword: var(--text-normal);
+  --code-operator: var(--text-muted);
+  --code-property: var(--text-normal);
+  --code-punctuation: var(--text-muted);
+  --code-string: var(--text-muted);
+  --code-tag: var(--text-normal);
+  --code-value: var(--text-normal);
+
+  /* Tables */
+  --table-header-border-color: var(--fl-ink);
+  --table-border-color: var(--fl-rule-soft);
+  --table-column-first-border-width: 0;
+  --table-column-last-border-width: 0;
+  --table-selection: rgb(var(--fl-ink-rgb), 0.12);
+
+  /* Controls */
+  --checkbox-radius: 2px;
+  --checkbox-border-color: var(--fl-ink);
+  --checklist-done-color: var(--text-faint);
+  --slider-thumb-background: var(--fl-ink);
+  --slider-thumb-shadow: none;
+  --slider-thumb-scale-active: 1;
+  --slider-track-background: var(--fl-rule);
+  --toggle-background: var(--fl-rule);
+  --toggle-thumb-color: var(--fl-page);
+  --toggle-thumb-shadow: none;
+  --toggle-thumb-scale-active: 1;
+  --scrollbar-thumb-bg: var(--fl-rule-soft);
+  --scrollbar-active-thumb-bg: var(--fl-ink);
+  --setting-items-background: transparent;
+  --setting-items-border-width: 1px;
+  --setting-items-border-color: var(--fl-rule);
+
+  /* Floating windows: a flat sheet with an ink outline. */
+  --menu-border-color: var(--fl-ink);
+  --menu-shadow: none;
+  --modal-border-color: var(--fl-ink);
+  --prompt-border-color: var(--fl-ink);
+  --drag-ghost-background: var(--fl-ink);
+  --drag-ghost-text-color: var(--fl-page);
+  --drag-item-shadow: none;
+  --tooltip-color: var(--fl-page);
+  --tooltip-radius: 3px;
+  --notice-shadow: none;
+  --pdf-shadow: 0 0 0 1px var(--fl-rule);
+  --pdf-thumbnail-shadow: 0 0 0 1px var(--fl-rule);
+  --raised-background: var(--fl-page);
+  --raised-blur: none;
+  --raised-mask-display: none;
+  --bases-kanban-card-shadow: 0 0 0 1px var(--fl-rule);
+  --bases-kanban-card-shadow-hover: 0 0 0 1px var(--fl-ink);
+  --status-bar-border-width: 0;
+  --status-bar-radius: 0;
+  --status-bar-text-color: var(--text-muted);
+}
+
+/* Tabs: plain text, the open one underlined in ink. */
+.workspace-tab-header.is-active {
+  box-shadow: inset 0 -3px var(--fl-rule);
+}
+
+.mod-sidedock .workspace-tab-header.is-active,
+.workspace-tabs.mod-active .workspace-tab-header.is-active {
+  box-shadow: inset 0 -3px var(--fl-ink);
+}
+
+.workspace-tab-header-container {
+  border-bottom: 1px solid var(--fl-rule);
+}
+
+/* The open note is the inverted row of a reader's menu. */
+.tree-item-self.is-active {
+  --nav-item-color-active: var(--fl-page);
+  --nav-item-background-active: var(--fl-ink);
+  --icon-color: var(--fl-page);
+  --nav-collapse-icon-color: var(--fl-page);
+  --nav-tag-color: var(--fl-page);
+  --nav-tag-color-hover: var(--fl-page);
+  --nav-tag-color-active: var(--fl-page);
+  --background-modifier-hover: var(--fl-ink);
+  --nav-item-color-hover: var(--fl-page);
+}
+
+.suggestion-item.is-selected,
+.menu-item.selected:not(.is-disabled, .is-label) {
+  --icon-color: var(--fl-page);
+  --text-normal: var(--fl-page);
+  --text-muted: var(--fl-page);
+  --text-faint: var(--fl-page);
+  --text-accent: var(--fl-page);
+
+  color: var(--fl-page);
+  background-color: var(--fl-ink);
+}
+
+/* The chapter opening. */
+.inline-title {
+  text-align: center;
+  text-wrap: balance;
+  padding-block: 0.6em 0.35em;
+}
+
+.inline-title::after {
+  content: "";
+  display: block;
+  width: 2.5em;
+  margin: 0.55em auto 0;
+  border-bottom: 1px solid var(--fl-ink);
+}
+
+/* Links and marks */
+.markdown-rendered mark,
+.markdown-source-view.mod-cm6 .cm-highlight {
+  color: inherit;
+  box-decoration-break: clone;
+}
+
+.token.keyword,
+.token.tag,
+.cm-hmd-codeblock.cm-keyword,
+.cm-hmd-codeblock.cm-tag {
+  font-weight: 700;
+}
+
+.token.comment,
+.cm-hmd-codeblock.cm-comment {
+  font-style: italic;
+}
+
+/* Callouts: a ruled box. The serious ones get an inked title. */
+.callout {
+  padding: 0;
+  background-color: transparent;
+  border: 1px solid var(--fl-ink);
+  mix-blend-mode: normal;
+}
+
+.callout-title {
+  padding: 0.45em 0.9em;
+  color: var(--fl-ink);
+  font-family: var(--font-interface);
+  font-size: var(--font-smaller);
+}
+
+.callout-title .callout-icon .svg-icon,
+.callout-title .callout-fold .svg-icon {
+  color: inherit;
+}
+
+.callout-content {
+  padding: 0 0.9em 0.75em;
+}
+
+.markdown-preview-section > .el-div + :is(.el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6) > :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: var(--heading-spacing);
+}
+
+/* Quotes look the same while editing. */
+.markdown-source-view.mod-cm6 .cm-line[class*="HyperMD-quote"]:not([class*="HyperMD-callout"]) {
+  font-style: var(--blockquote-font-style);
+}
+
+.fl-ink-callouts .callout > .callout-title,
+.callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"], [data-callout="danger"], [data-callout="error"], [data-callout="bug"], [data-callout="failure"], [data-callout="fail"], [data-callout="missing"]) > .callout-title {
+  color: var(--fl-page);
+  background-color: var(--fl-ink);
+}
+
+.callout[data-callout="quote"],
+.callout[data-callout="cite"] {
+  border-color: var(--fl-rule);
+}
+
+.fl-ink-callouts .callout {
+  border-color: var(--fl-ink);
+}
+
+/* The edit button needs its own paper to show on an inked title. */
+.markdown-source-view.mod-cm6 .cm-callout > .embed-actions {
+  z-index: 1;
+  background-color: var(--fl-page);
+  border-radius: var(--radius-s);
+}
+
+/* Tables read by rows, like a printed one. */
+.markdown-rendered :is(th, td),
+.markdown-source-view.mod-cm6 .cm-table-widget :is(th, td) {
+  border-inline-width: 0;
+}
+
+.markdown-rendered thead th,
+.markdown-source-view.mod-cm6 .cm-table-widget thead th {
+  border-top: 0;
+  border-bottom: 2px solid var(--fl-ink);
+}
+
+/* Images print on the page: gray, with white turned into paper. */
+body:not(.fl-color-images) :is(.markdown-rendered, .markdown-source-view, .image-container, .canvas-node-content) :is(img, video) {
+  filter: grayscale(1) contrast(1.06);
+  mix-blend-mode: var(--fl-image-blend);
+}
+
+/* The editor's scroller is its own layer, so it needs the paper behind the image. */
+.markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller {
+  background-color: var(--background-primary);
+}
+
+body:not(.fl-color-images) .pdf-container canvas {
+  filter: grayscale(1);
+}
+
+/* Buttons */
+button.mod-warning,
+button.mod-destructive {
+  color: var(--fl-ink);
+  background-color: var(--fl-page);
+  box-shadow: inset 0 0 0 2px var(--fl-ink);
+  font-weight: 600;
+}
+
+/* Reading progress, driven by the scroll position. It takes no script. */
+@property --fl-percent {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes fl-percent {
+  from {
+    --fl-percent: 0;
+
+    visibility: visible;
+  }
+
+  to {
+    --fl-percent: 100;
+
+    visibility: visible;
+  }
+}
+
+@keyframes fl-bar {
+  from {
+    visibility: visible;
+    transform: scaleX(0);
+  }
+
+  to {
+    visibility: visible;
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: --fl-page-scroll) and (timeline-scope: --fl-page-scroll) {
+  body:not(.is-mobile, .fl-no-progress) .workspace-split.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > :is(.markdown-reading-view, .markdown-source-view) {
+    --fl-footer: 30px;
+
+    position: relative;
+    box-sizing: border-box;
+    padding-bottom: var(--fl-footer);
+    background: linear-gradient(var(--fl-rule-soft), var(--fl-rule-soft)) 0 calc(100% - var(--fl-footer) + 1px) / 100% 1px no-repeat;
+    timeline-scope: --fl-page-scroll;
+  }
+
+  .markdown-reading-view > .markdown-preview-view,
+  .markdown-source-view > .cm-editor > .cm-scroller {
+    scroll-timeline: --fl-page-scroll block;
+  }
+
+  body:not(.is-mobile, .fl-no-progress) .workspace-split.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > :is(.markdown-reading-view, .markdown-source-view)::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 calc(var(--fl-footer) - 3px);
+    height: 3px;
+    background: var(--fl-ink);
+    transform-origin: 0 50%;
+    visibility: hidden;
+    animation: fl-bar linear both;
+    animation-timeline: --fl-page-scroll;
+  }
+
+  body:not(.is-mobile, .fl-no-progress) .workspace-split.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > :is(.markdown-reading-view, .markdown-source-view)::after {
+    content: counter(fl-percent) " %";
+    counter-reset: fl-percent var(--fl-percent);
+    position: absolute;
+    z-index: 1;
+    inset: auto auto 0 16px;
+    color: var(--text-muted);
+    font-family: var(--font-interface);
+    font-size: var(--font-ui-smaller);
+    font-variant-numeric: tabular-nums;
+    line-height: calc(var(--fl-footer) - 3px);
+    visibility: hidden;
+    animation: fl-percent linear both;
+    animation-timeline: --fl-page-scroll;
+  }
+}
+
+/* Option: the reader's plastic frame. The top bar, the edge around the note and the status bar are one piece. */
+body.fl-device:not(.is-mobile) .workspace-split.mod-root {
+  background-color: var(--fl-plastic);
+}
+
+body.fl-device:not(.is-mobile) :is(.workspace-tab-header-container, .titlebar-button-container.mod-right, .status-bar) {
+  --icon-color: var(--fl-plastic-text);
+  --icon-color-hover: #fff;
+  --icon-color-focused: var(--fl-plastic-text);
+  --background-modifier-hover: var(--fl-plastic-edge);
+  --tab-text-color: var(--fl-plastic-text);
+  --tab-text-color-active: var(--fl-plastic-text);
+  --tab-text-color-focused: var(--fl-plastic-text);
+  --tab-text-color-focused-active: #fff;
+  --tab-text-color-focused-active-current: #fff;
+  --tab-inner-background-hover: var(--fl-plastic-edge);
+  --titlebar-background: var(--fl-plastic);
+  --titlebar-background-focused: var(--fl-plastic);
+
+  color: var(--fl-plastic-text);
+  background-color: var(--fl-plastic);
+  border-color: var(--fl-plastic);
+}
+
+body.fl-device:not(.is-mobile) .titlebar-button-container.mod-right .titlebar-button {
+  color: inherit;
+}
+
+body.fl-device:not(.is-mobile) .workspace-tab-header-container .workspace-tab-header.is-active {
+  box-shadow: inset 0 -2px var(--fl-plastic-text);
+}
+
+body.fl-device:not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary)::before {
+  background-color: var(--fl-plastic);
+  border-color: var(--fl-plastic);
+}
+
+body.fl-device:not(.is-mobile) .sidebar-toggle-button.mod-left {
+  --icon-color: var(--fl-plastic-text);
+  --icon-color-hover: #fff;
+  --background-modifier-hover: var(--fl-plastic-edge);
+}
+
+body.fl-device:not(.is-mobile) .workspace-split.mod-root .workspace-tab-container {
+  padding: 12px 22px 44px;
+}
+
+body.fl-device:not(.is-mobile) .workspace-split.mod-root .workspace-leaf {
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px var(--fl-plastic-edge);
+}
+
+@media print {
+  body:not(.fl-color-images) :is(.markdown-rendered, .markdown-source-view) :is(img, video) {
+    mix-blend-mode: normal;
+  }
+}

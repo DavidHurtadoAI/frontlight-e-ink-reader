@@ -1,0 +1,13 @@
+{
+  "name": "frontlight-e-ink-reader-theme",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "stylelint src/theme.css --max-warnings 0"
+  },
+  "devDependencies": {
+    "stylelint": "^17.0.0",
+    "stylelint-config-obsidianmd": "^0.1.0"
+  }
+}
