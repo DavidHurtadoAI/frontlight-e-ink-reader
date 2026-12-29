@@ -5,7 +5,7 @@
 A theme for [Obsidian](https://obsidian.md) that makes your vault look like an E Ink reader: gray paper, black ink, a book typeface and a front light you can warm up at night.
 
 - **No color, except the light.** Everything is drawn in shades of ink on paper. Pictures too, unless you want them in color.
-- **A front light you can set.** One slider for brightness and one for warmth, in light and dark mode.
+- **A front light you can set.** Five lights, from pure white to amber, plus two sliders for brightness and warmth. In light and dark mode.
 - **Reading progress** under each note, as a percentage and a bar.
 - **An optional reader frame** that puts the note inside a plastic body, and an optional paper texture.
 - **Desktop, tablet and phone.** The theme works on its own. To change its options, add [Style Settings](https://github.com/obsidian-community/obsidian-style-settings).
@@ -18,14 +18,14 @@ A theme for [Obsidian](https://obsidian.md) that makes your vault look like an E
 
 Set the light like on a real reader: **brightness** from 0 to 100% and **warmth** from 0 to 10. The whole app changes with it: paper, ink, lines, menus and panels.
 
-**Both sliders come with the theme.** With the [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) plugin installed, they are in **Settings → Style Settings**:
+**Everything here comes with the theme.** Choose a front light and add brightness and warmth to it. With the [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) plugin installed, the options are in **Settings → Style Settings**:
 
-![The Brightness and Warmth sliders of the theme in Style Settings](screenshots/light-sliders.png)
+![Front light, Brightness and Warmth, the light options of the theme in Style Settings](screenshots/light-sliders.png)
 
 ### 🔌 Optional plugin: the light panel
 
 > [!IMPORTANT]
-> **What you see below is a separate plugin, not part of the theme.** It is called [Frontlight](https://github.com/DavidHurtadoAI/frontlight), you install it on its own, and you don't need it: the theme already has the two sliders above.
+> **What you see below is a separate plugin, not part of the theme.** It is called [Frontlight](https://github.com/DavidHurtadoAI/frontlight), you install it on its own, and you don't need it: the theme already has the options above.
 
 If you change the light often, the plugin puts both controls one click away, with a button to turn the light on and off:
 
@@ -57,9 +57,9 @@ The theme works as soon as you turn it on. To change its options, install the **
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| [Brightness](#front-light) | Light on the page, from 0 to 100% | 0 |
-| [Warmth](#front-light) | Color of the light, from none to amber | 0 |
-| [Paper](#front-light) | Gray, or pure white for real E Ink screens | Gray |
+| [Front light](#front-light) | The light to start from: White, Neutral, Soft, Warm or Amber | Neutral |
+| [Brightness](#brightness-and-warmth-sliders) | Adds light, from 0 to 100% | 0 |
+| [Warmth](#brightness-and-warmth-sliders) | Adds warmth, up to amber | 0 |
 | [Reader frame](#reader-frame) | Puts each note inside the plastic frame of a reader | Off |
 | [Inked callout titles](#inked-callout-titles) | Gives every callout a solid title bar | Off |
 | [Images](#images) | Gray, the soft colors of a color reader, or the original | Gray |
@@ -68,24 +68,40 @@ The theme works as soon as you turn it on. To change its options, install the **
 
 ### Front light
 
-**Brightness** takes the page from the gray of a screen with the light off to almost white. **Warmth** adds the amber. In dark mode the light tints the letters more than the page:
+Current readers let you warm up their light in the evening. This does the same. Pick the light you like, and you are done: the sliders are only for fine tuning.
+
+| Light | Paper and ink, light mode | Paper and ink, dark mode | Good for |
+| --- | --- | --- | --- |
+| **White** | `#ffffff` · `#000000` | `#000000` · `#ffffff` | Real E Ink screens, which already have their own light |
+| **Neutral** | `#e8e7e2` · `#1a1a19` | `#1b1b1a` · `#dddcd8` | Daytime. The plain gray of the screen with the light off |
+| **Soft** | `#e8e1cf` · `#1a1917` | `#1b1a18` · `#ddd6c6` | All day, with a hint of cream |
+| **Warm** | `#e8daba` · `#1a1915` | `#1b1915` · `#ddd0b1` | Evening |
+| **Amber** | `#e8d09a` · `#1a1711` | `#1b1812` · `#ddc693` | Night, with the lamp off |
+
+**Light mode**
+
+![Neutral, Soft, Warm and Amber in light mode](screenshots/front-light-light-mode.png)
+
+**Dark mode.** Here the light tints the letters more than the page.
+
+![Neutral, Soft, Warm and Amber in dark mode](screenshots/front-light-dark-mode.png)
+
+**White.** No tint at all: pure white and pure black. It is made for people who also open Obsidian on a real E Ink device.
+
+![White in light and dark mode](screenshots/front-light-white.png)
+
+### Brightness and warmth sliders
+
+The sliders **add to the front light you chose**. With both at 0, you see that light as it is.
+
+- **Brightness**, from 0 to 100%, takes the page from gray to almost white. In dark mode it lights up the text. White is already as bright as it can be, so there it does nothing.
+- **Warmth**, from 0 to 10, adds amber. Soft starts at about 3, Warm at about 6 and Amber at 10, which is the maximum. So Soft with 3 more looks like Warm, and in Amber the slider does nothing.
+
+Choosing another light does not move the sliders: they stay where you left them and add to the new one.
 
 ![The same page in dark mode, with the light off and at full brightness, from no warmth to amber](screenshots/front-light-strips-dark.png)
 
-Some places to start:
-
-| When | Brightness | Warmth |
-| --- | --- | --- |
-| Daytime | 0 | 0 |
-| All day, with a hint of cream | 40 | 3 |
-| Evening | 40 | 6 |
-| Night, with the lamp off | 0 | 10 |
-
 Text keeps a contrast of at least 10:1 with the paper in every combination.
-
-**Paper** can also be **White**: pure white and pure black. It is made for people who open Obsidian on a real E Ink device. It is already as bright as it can be, so only warmth changes it.
-
-![White paper in light and dark mode](screenshots/front-light-white.png)
 
 ### Reader frame
 
@@ -93,9 +109,9 @@ Puts each note inside a plastic body. The top bar, the edge around the page and 
 
 ![Reader frame off and on, in light and dark mode](screenshots/reader-frame.png)
 
-With a little warmth:
+With the Soft light:
 
-![Reader frame with a little warmth](screenshots/reader-frame-soft.png)
+![Reader frame with the Soft light](screenshots/reader-frame-soft.png)
 
 ### Inked callout titles
 
@@ -119,7 +135,7 @@ With the first two, white backgrounds turn into paper in light mode, so charts a
 
 Adds a fine grain over the whole screen, like the one you see on an E Ink screen up close.
 
-![Paper texture in light and dark mode, with a little warmth](screenshots/paper-texture.png)
+![Paper texture in light and dark mode, with the Soft light](screenshots/paper-texture.png)
 
 ### Hide reading progress
 
@@ -161,14 +177,14 @@ Panels, menus, the command palette and the graph use the same paper. The selecte
 
 ### On a phone
 
-![Four phone screens: light off, warmth 6, warmth 3 in dark mode, and the file list](screenshots/phone.png)
+![Four phone screens: Neutral, Warm, Soft in dark mode, and the file list](screenshots/phone.png)
 
 ## Good to know
 
 - **Your own font wins.** If you have picked a text font in **Settings → Appearance → Font**, you will see that one. Clear it to see Literata.
 - **Reading progress** needs a recent Obsidian installer (Chromium 116 or later). If you don't see it, download the installer again from [obsidian.md](https://obsidian.md/download). It is not shown on phones.
 - **Emoji keep their color.** So do plugins that set their own colors.
-- **It imitates a reader on a normal display.** On a real E Ink screen, choose the White paper.
+- **It imitates a reader on a normal display.** On a real E Ink screen, choose the White light.
 
 ## Is it safe?
 
