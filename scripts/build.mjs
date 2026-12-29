@@ -14,10 +14,7 @@ const ladders = {
     rule: "7f7e7b", faint: "9b9a96", muted: "b7b6b2", ink: "dddcd8",
   },
 };
-// How much red, green and blue the front light lets through at each step.
-const lights = { off: [1, 1, 1], soft: [1, 0.975, 0.915], warm: [1, 0.945, 0.82], amber: [1, 0.9, 0.68] };
-
-// The white page is not tinted: it leaves the color to the light of a real reader.
+// The white paper is for screens that already have a light of their own.
 const white = {
   light: {
     page: "ffffff", "page-2": "f0f0f0", "page-3": "e0e0e0", "rule-soft": "b8b8b8",
@@ -29,16 +26,20 @@ const white = {
   },
 };
 
-const tint = (hex, light) =>
-  "#" + light.map((k, i) => Math.round(parseInt(hex.slice(i * 2, i * 2 + 2), 16) * k).toString(16).padStart(2, "0")).join("");
+// Each gray is multiplied by the light, which src/theme.css calculates from the two sliders.
+const channels = (hex) =>
+  ["red", "green", "blue"].map((name, i) => `calc(${parseInt(hex.slice(i * 2, i * 2 + 2), 16)} * var(--fl-${name}))`).join(", ");
 
 const palettes = Object.entries(ladders).flatMap(([mode, ladder]) =>
-  Object.entries({ ...lights, white: [1, 1, 1] }).map(([name, light]) => {
-    const selector = name === "off" ? `.theme-${mode}` : `.theme-${mode}.fl-light-${name}`;
-    const vars = Object.entries(name === "white" ? white[mode] : ladder).map(([key, hex]) => `  --fl-${key}: ${tint(hex, light)};`);
-    return `${selector} {\n${vars.join("\n")}\n}`;
+  [["", ladder], [".fl-light-white", white[mode]]].map(([paper, grays]) => {
+    const vars = Object.entries(grays).map(([key, hex]) => `  --fl-${key}: rgb(${channels(hex)});`);
+    return `.theme-${mode}${paper} {\n${vars.join("\n")}\n  --fl-ink-rgb: ${channels(grays.ink)};\n}`;
   }),
 ).join("\n\n");
+
+// Registered as colors, so that scripts that read them get a plain color.
+const properties = Object.entries(ladders.light).map(([key, hex]) =>
+  `@property --fl-${key} {\n  syntax: "<color>";\n  inherits: true;\n  initial-value: #${hex};\n}`).join("\n\n");
 
 const fonts = ["normal", "italic"].map((style) => {
   const data = read(`assets/fonts/literata-latin-wght-${style}.woff2`).toString("base64");
@@ -54,7 +55,7 @@ const fonts = ["normal", "italic"].map((style) => {
 const grain = `.fl-grain {\n  --fl-grain-image: url("data:image/png;base64,${read("assets/grain.png").toString("base64")}");\n}`;
 
 const css = read("src/theme.css", "utf8")
-  .replace("/* build:palettes */", () => palettes)
+  .replace("/* build:palettes */", () => `${properties}\n\n${palettes}`)
   .replace("/* build:grain */", () => grain)
   .replace("/* build:fonts */", () => `/* Literata, SIL OFL 1.1. See assets/fonts/OFL-Literata.txt. */\n${fonts}`);
 writeFileSync(new URL("theme.css", root), css);

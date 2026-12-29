@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
+- New: Brightness and Warmth sliders for the front light. They replace Soft, Warm and Amber: if you used one of them, set Warmth to 3, 6 or 10 to get almost the same color.
+- White is now under Paper. If you had chosen it, it stays.
 - Fixed: on old Obsidian installers, Paper texture darkened the screen instead of adding grain. There it now does nothing.
 
 ## 0.3.1

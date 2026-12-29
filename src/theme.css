@@ -1,28 +1,42 @@
-/* Frontlight E Ink Reader 0.3.1 - an e-reader look for Obsidian. MIT. */
+/* Frontlight E Ink Reader 0.4.0 - an e-reader look for Obsidian. MIT. */
 
 /* @settings
 name: Frontlight E Ink Reader
 id: frontlight
 settings:
+  - id: fl-brightness
+    title: Brightness
+    title.es: Brillo
+    description: Front light, in percent. It takes the page from gray to white. In dark mode it lights up the text.
+    description.es: Luz frontal, en porcentaje. Lleva la página del gris al blanco. En modo oscuro aclara el texto.
+    type: variable-number-slider
+    default: 0
+    min: 0
+    max: 100
+    step: 10
+  - id: fl-warmth
+    title: Warmth
+    title.es: Calidez
+    description: Front light, from no color to amber.
+    description.es: Luz frontal, de sin color a ámbar.
+    type: variable-number-slider
+    default: 0
+    min: 0
+    max: 10
+    step: 1
   - id: fl-light
-    title: Front light
-    title.es: Luz frontal
-    description: Color of the page, from pure white to amber. White suits real E Ink screens.
-    description.es: Color de la página, de blanco puro a ámbar. El blanco va bien en pantallas E Ink de verdad.
+    title: Paper
+    title.es: Papel
+    description: White suits real E Ink screens. It is already as bright as it can be, so brightness does nothing there.
+    description.es: El blanco va bien en pantallas E Ink de verdad. Ya es lo más claro posible, así que ahí el brillo no hace nada.
     type: class-select
     allowEmpty: false
     default: fl-light-off
     options:
+      - label: Gray
+        value: fl-light-off
       - label: White
         value: fl-light-white
-      - label: Neutral
-        value: fl-light-off
-      - label: Soft
-        value: fl-light-soft
-      - label: Warm
-        value: fl-light-warm
-      - label: Amber
-        value: fl-light-amber
   - id: fl-device
     title: Reader frame
     title.es: Marco de lector
@@ -77,7 +91,6 @@ settings:
 .theme-light {
   color-scheme: light;
 
-  --fl-ink-rgb: 26, 26, 25;
   --fl-plastic: #3a3b3b;
   --fl-plastic-text: #d4d4d0;
   --fl-plastic-edge: #232424;
@@ -87,11 +100,25 @@ settings:
 .theme-dark {
   color-scheme: dark;
 
-  --fl-ink-rgb: 221, 220, 216;
   --fl-plastic: #0c0c0c;
   --fl-plastic-text: #b6b6b2;
   --fl-plastic-edge: #000;
   --fl-image-blend: normal;
+}
+
+/* The front light: how much red, green and blue reaches the page. At full
+   brightness the gray page gets to white, at full warmth it is amber. */
+body {
+  --fl-brightness: 0;
+  --fl-warmth: 0;
+  --fl-gain: calc(1 + var(--fl-brightness) * 0.001);
+  --fl-red: var(--fl-gain);
+  --fl-green: calc(var(--fl-gain) * (1 - var(--fl-warmth) * 0.01));
+  --fl-blue: calc(var(--fl-gain) * (1 - var(--fl-warmth) * 0.032));
+}
+
+.fl-light-white {
+  --fl-gain: 1;
 }
 
 body {
@@ -102,15 +129,6 @@ body {
   --fl-image-filter: saturate(0.5);
 }
 
-.fl-light-white.theme-light {
-  --fl-ink-rgb: 0, 0, 0;
-}
-
-.fl-light-white.theme-dark {
-  --fl-ink-rgb: 255, 255, 255;
-}
-
-/* One sheet of paper: every surface shares the page color and thin rules divide it. */
 .theme-light,
 .theme-dark {
   --mono-rgb-100: var(--fl-ink-rgb);
