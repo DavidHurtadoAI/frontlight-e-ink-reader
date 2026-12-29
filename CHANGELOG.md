@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: on old Obsidian installers, Paper texture darkened the screen instead of adding grain. There it now does nothing.
+
 ## 0.3.1
 
 - Fixed: on tablets, the floating toolbar was transparent and the text behind it showed through.
