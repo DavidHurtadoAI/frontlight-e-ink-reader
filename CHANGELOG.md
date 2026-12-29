@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
+- New: Brightness and Warmth sliders. They add to the Front light you have chosen, which stays as it was.
 - Fixed: on old Obsidian installers, Paper texture darkened the screen instead of adding grain. There it now does nothing.
 
 ## 0.3.1
