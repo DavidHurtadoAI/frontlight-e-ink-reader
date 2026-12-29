@@ -10,13 +10,28 @@ A theme for [Obsidian](https://obsidian.md) that makes your vault look like an E
 - **An optional reader frame** that puts the note inside a plastic body, and an optional paper texture.
 - **Desktop, tablet and phone.** The theme works on its own. To change its options, add [Style Settings](https://github.com/obsidian-community/obsidian-style-settings).
 
+**Contents:** [Brightness and warmth](#brightness-and-warmth) · [Optional plugin](#-optional-plugin-the-light-panel) · [Install](#install) · [Settings](#settings) · [What it looks like](#what-it-looks-like) · [Good to know](#good-to-know) · [Is it safe?](#is-it-safe) · [How it was made](#how-it-was-made) · [Development](#development)
+
 ## Brightness and warmth
 
 ![The same page with the light off and at full brightness, from no warmth to amber](screenshots/front-light-strips.png)
 
-Set the light like on a real reader: **brightness** from 0 to 100% and **warmth** from 0 to 10. The whole app changes with it: paper, ink, lines, menus and panels. Both sliders are in [Style Settings](#settings).
+Set the light like on a real reader: **brightness** from 0 to 100% and **warmth** from 0 to 10. The whole app changes with it: paper, ink, lines, menus and panels.
 
-**Contents:** [Brightness and warmth](#brightness-and-warmth) · [Install](#install) · [Settings](#settings) · [What it looks like](#what-it-looks-like) · [Good to know](#good-to-know) · [Optional: the light panel plugin](#optional-the-light-panel-plugin) · [Is it safe?](#is-it-safe) · [How it was made](#how-it-was-made) · [Development](#development)
+**Both sliders come with the theme.** With the [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) plugin installed, they are in **Settings → Style Settings**:
+
+![The Brightness and Warmth sliders of the theme in Style Settings](screenshots/light-sliders.png)
+
+### 🔌 Optional plugin: the light panel
+
+> [!IMPORTANT]
+> **What you see below is a separate plugin, not part of the theme.** It is called [Frontlight](https://github.com/DavidHurtadoAI/frontlight), you install it on its own, and you don't need it: the theme already has the two sliders above.
+
+If you change the light often, the plugin puts both controls one click away, with a button to turn the light on and off:
+
+![The light panel of the optional plugin: brightness and warmth in ten steps, and a button to turn the light on and off](screenshots/light-panel.gif)
+
+**[Get the Frontlight plugin](https://github.com/DavidHurtadoAI/frontlight#install)**
 
 ## Install
 
@@ -154,14 +169,6 @@ Panels, menus, the command palette and the graph use the same paper. The selecte
 - **Reading progress** needs a recent Obsidian installer (Chromium 116 or later). If you don't see it, download the installer again from [obsidian.md](https://obsidian.md/download). It is not shown on phones.
 - **Emoji keep their color.** So do plugins that set their own colors.
 - **It imitates a reader on a normal display.** On a real E Ink screen, choose the White paper.
-
-## Optional: the light panel plugin
-
-You don't need it. The theme has the same brightness and warmth in Style Settings, and nothing in it depends on the plugin.
-
-If you change the light often, the **[Frontlight](https://github.com/DavidHurtadoAI/frontlight)** companion plugin puts both controls one click away, with a button to turn the light on and off:
-
-![The light panel of the plugin: brightness and warmth in ten steps, and a button to turn the light on and off](screenshots/light-panel.gif)
 
 ## Is it safe?
 
