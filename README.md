@@ -8,7 +8,7 @@ A theme for [Obsidian](https://obsidian.md) that makes your vault look like an E
 - **A front light with five steps**, from pure white to amber, in light and dark mode.
 - **Reading progress** under each note, as a percentage and a bar.
 - **An optional reader frame** that puts the note inside a plastic body, and an optional paper texture.
-- **Desktop and phone.** No plugin needed. [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) is only for changing the options.
+- **Desktop and phone.** No plugin needed. [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) is only for changing the options, and the [Frontlight](https://github.com/DavidHurtadoAI/frontlight) plugin adds a light panel.
 
 **Contents:** [Install](#install) · [Settings](#settings) · [What it looks like](#what-it-looks-like) · [Good to know](#good-to-know) · [Is it safe?](#is-it-safe) · [How it was made](#how-it-was-made) · [Development](#development)
 
@@ -70,6 +70,12 @@ Text keeps a contrast of at least 10:1 with the paper in all ten combinations.
 **White.** No tint at all: pure white and pure black. It is made for people who also open Obsidian on a real E Ink device.
 
 ![White in light and dark mode](screenshots/front-light-white.png)
+
+#### The light panel
+
+Want finer steps and a button at hand? The [Frontlight](https://github.com/DavidHurtadoAI/frontlight) plugin adds a panel like the light menu of a reader, with brightness and warmth in ten steps each. It opens from the status bar, the ribbon or a command.
+
+![The light panel of the Frontlight plugin](https://raw.githubusercontent.com/DavidHurtadoAI/frontlight/main/screenshots/frontlight.gif)
 
 ### Reader frame
 
